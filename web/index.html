@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis 2.0</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header><h1>JARVIS</h1><span id="status" role="status">ready</span></header>
+  <div id="log" aria-live="polite"></div>
+  <div id="approvals"></div>
+  <form id="form"><input id="text" aria-label="Message" placeholder="Ask Jarvis…" autocomplete="off"><button>Send</button></form>
+  <div class="row">
+    <button id="mic" hidden aria-pressed="false">Wake word</button>
+    <button id="voice" aria-pressed="false">Voice replies</button>
+    <button id="clear">Clear chat</button>
+    <label>Add files <input id="file" type="file" accept=".txt,.md,.csv" multiple></label>
+  </div>
+  <section><h2>Saved (tap to delete)</h2><ul id="items"></ul></section>
+  <section><h2>Files</h2><ul id="files"></ul></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

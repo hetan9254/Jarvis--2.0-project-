@@ -9,7 +9,7 @@ import datetime as dt, json, os, pathlib, sqlite3, urllib.request
 
 MODEL = os.environ.get("JARVIS_MODEL", "claude-sonnet-5-6")
 FILES = pathlib.Path(os.environ.get("JARVIS_FILES", "knowledge"))
-db = sqlite3.connect(os.environ.get("JARVIS_DB", "jarvis.db"))
+db = sqlite3.connect(os.environ.get("JARVIS_DB", "jarvis.db"), check_same_thread=False)
 db.execute("create table if not exists items(id integer primary key, kind text, text text, due text)")
 
 def add(kind, text, due=None):
@@ -34,7 +34,7 @@ def search_files(query):
     hits = []
     for p in FILES.glob("**/*"):
         if p.suffix.lower() in (".txt", ".md", ".csv"):
-            for para in p.read_text(errors="replace").split("\n\n"):
+            for para in p.read_text(encoding="utf-8", errors="replace").split("\n\n"):
                 score = sum(w in para.lower() for w in words)
                 if score:
                     hits.append((score, p.name, para[:800]))

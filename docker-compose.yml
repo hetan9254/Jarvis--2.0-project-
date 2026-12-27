@@ -1,0 +1,13 @@
+services:
+  jarvis:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set it in .env}
+      JARVIS_TOKEN: ${JARVIS_TOKEN:?set a long random string in .env}
+      HA_URL: ${HA_URL:-}
+      HA_TOKEN: ${HA_TOKEN:-}
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes: ["jarvis-data:/data"]
+volumes:
+  jarvis-data:
