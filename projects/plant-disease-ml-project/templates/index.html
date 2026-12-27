@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="theme-color" content="#27743a" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Detect fruit and vegetable leaf diseases right in your browser. Works on Chrome, Safari, Firefox, Edge and mobile." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>PlantCare AI – Full-Stack Plant Disease Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.447.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leaf: { 50: '#f1f8f2', 100: '#dcefdf', 200: '#bbdfc1', 300: '#8cc895', 400: '#5aab68', 500: '#378f4a', 600: '#27743a', 700: '#215c31', 800: '#1d4a2a', 900: '#173c24' },
+            cream: { 50: '#fdfcf7', 100: '#f8f5ea', 200: '#efe9d4' },
+            bark: '#2b3a2f'
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['Figtree', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(33,92,49,.18)',
+            lift: '0 24px 50px -20px rgba(33,92,49,.30)'
+          },
+          keyframes: {
+            rise: { '0%': { opacity: 0, transform: 'translateY(14px)' }, '100%': { opacity: 1, transform: 'none' } },
+            sway: { '0%,100%': { transform: 'rotate(-2deg)' }, '50%': { transform: 'rotate(2deg)' } },
+            scan: { '0%': { top: '0%' }, '100%': { top: '100%' } }
+          },
+          animation: {
+            rise: 'rise .6s ease-out both',
+            sway: 'sway 6s ease-in-out infinite',
+            scan: 'scan 1.6s ease-in-out infinite alternate'
+          }
+        }
+      }
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-cream-50 font-sans text-bark antialiased; }
+      h1,h2,h3,h4 { @apply font-display tracking-tight text-leaf-900; }
+      :focus-visible { @apply outline-none ring-2 ring-leaf-500 ring-offset-2; }
+      svg.lucide { display: inline-block; }
+    }
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+      .btn-primary { @apply btn bg-leaf-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-leaf-700 hover:shadow-lift; }
+      .btn-secondary { @apply btn border border-leaf-200 bg-white text-leaf-800 hover:border-leaf-400 hover:bg-leaf-50; }
+      .card { @apply rounded-3xl border border-leaf-100 bg-white p-6 shadow-soft; }
+      .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
+      .input { @apply w-full rounded-2xl border border-leaf-200 bg-white px-4 py-3 outline-none transition focus:border-leaf-500; }
+      .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+      .dot { @apply mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-500; }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body class="flex min-h-screen flex-col">
+  <div id="app" class="flex min-h-screen flex-col"></div>
+  <noscript>
+    <div class="compat-notice">PlantCare AI needs JavaScript. Please enable it in your browser settings and reload the page.</div>
+  </noscript>
+  <script>
+    (function () {
+      var supported = false;
+      try {
+        new Function('var o = {a:{b:1}}; return (o?.a?.b ?? 0) + [1].map(function (x) { return x; }).length;')();
+        supported = typeof Promise !== 'undefined' && typeof fetch !== 'undefined' && typeof URLSearchParams !== 'undefined' && !!window.HTMLCanvasElement;
+      } catch (e) { supported = false; }
+      if (!supported) {
+        var app = document.getElementById('app');
+        app.innerHTML = '<div class="compat-notice">Your browser is too old to run PlantCare AI. Please update to the latest Chrome, Safari, Firefox, Edge or Samsung Internet.</div>';
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = '/static/app.js';
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
